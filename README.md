@@ -60,24 +60,3 @@ curl -X POST http://localhost:8080/api/clientes \
   -d '{"nombre":"Maria","apellido":"Gonzalez","email":"maria.gonzalez@example.com","documento":"99999999"}'
 ```
 
----
-
-## Convenciones del proyecto (esto es la lección)
-
-La feature `Cliente` establece patrones que la nueva feature **debe respetar**. Un prompt vago
-tirado directo al Agent tiende a romperlos. Estos son los que conviene mirar en el diff:
-
-1. **Envelope `ApiResponse<T>`** — ningún endpoint devuelve la entidad cruda ni un DTO suelto;
-   todo sale por `ApiResponse.ok(...)` / `ApiResponse.error(...)`.
-2. **Errores centralizados** — `GlobalExceptionHandler` (`@RestControllerAdvice`) traduce
-   `ResourceNotFoundException` → 404 y `BusinessException` → 409. Nada de `try/catch` ni 404 a mano.
-3. **DTOs separados** — `XxxRequest` (con Bean Validation) y `XxxResponse`. La entidad JPA
-   nunca sale del service.
-4. **Mapper dedicado** — la conversión entidad ↔ DTO vive en un `@Component` Mapper.
-5. **Service interface + Impl** — la lógica y las validaciones de negocio viven en el service.
-   El controller es fino y solo delega.
-6. **Estructura por feature** — todo lo de `Cliente` vive en el paquete `cliente`. La nueva
-   feature debería vivir en su propio paquete `cuenta`.
-
-> Nota intencional: el proyecto **no** trae `.cursor/rules`. Las convenciones viven en el
-> código a propósito, para que el valor del modo **Ask** (descubrirlas leyendo el repo) quede claro.
