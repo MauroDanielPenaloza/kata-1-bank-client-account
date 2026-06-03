@@ -1,4 +1,4 @@
-# andbank-api-seed
+# Kata-1-bank-client-account-api-seed
 
 Proyecto semilla para la **Capacitación IA — Módulos 1 y 2**.
 
